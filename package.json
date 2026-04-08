@@ -1,0 +1,76 @@
+{
+  "name": "openclaw-alicloud-workbench",
+  "version": "0.1.0",
+  "description": "Alicloud ECS Workbench relay channel plugin for OpenClaw",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "openclaw-alicloud-workbench": "bin/openclaw-alicloud-workbench.js"
+  },
+  "files": [
+    "dist/**",
+    "bin/**",
+    "openclaw.plugin.json",
+    "LICENSE",
+    "README.md",
+    "README.zh-CN.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./alicloud-workbench": {
+      "types": "./dist/alicloud-workbench.d.ts",
+      "default": "./dist/alicloud-workbench.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "clean": "rimraf dist",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "ali-oss": "^6.23.0",
+    "ws": "^8.16.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/ws": "^8.5.10",
+    "openclaw": "^2026.3.31",
+    "rimraf": "^6.1.3",
+    "typescript": "^6.0.2"
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/alicloud-workbench.js"
+    ],
+    "channels": [
+      "alicloud-workbench"
+    ],
+    "channel": {
+      "id": "alicloud-workbench",
+      "label": "Alicloud Workbench",
+      "selectionLabel": "Alicloud ECS Workbench (Relay)",
+      "docsPath": "/channels/alicloud-workbench",
+      "docsLabel": "alicloud-workbench",
+      "blurb": "Alicloud ECS Workbench Relay channel bridging Workbench browser sessions to a local OpenClaw gateway.",
+      "aliases": [
+        "ecs-workbench",
+        "workbench",
+        "wb"
+      ],
+      "order": 85,
+      "quickstartAllowFrom": false
+    },
+    "installDependencies": true
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "alicloud-workbench",
+  "channels": ["alicloud-workbench"],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}
