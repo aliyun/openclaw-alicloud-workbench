@@ -9,7 +9,7 @@ function die(msg, code = 1) {
 
 function usage() {
   return `Usage:
-  npx -y openclaw-alicloud-workbench@latest install --appId <bot-...> --token <t-...> [--serverUrl <url>] [--registry <npmRegistry>] [--no-restart]
+  npx -y openclaw-alicloud-workbench@latest install --appId <bot-...> --token <t-...> [--serverUrl <url>] [--no-restart]
 
 Examples:
   # Default serverUrl: https://ecs-workbench.aliyun.com/
@@ -90,7 +90,6 @@ async function main() {
   const serverUrlRaw = flags.get("serverUrl") || flags.get("serverurl") || defaultServerUrl;
   const appId = flags.get("appId") || flags.get("appid") || "";
   const token = flags.get("token") || "";
-  const registry = flags.get("registry") || "https://registry.npmjs.org";
   const restart = (flags.get("restart") || "true") !== "false";
 
   if (!appId || !token) {
@@ -101,12 +100,11 @@ async function main() {
 
   const serverUrl = serverUrlRaw.endsWith("/") ? serverUrlRaw : `${serverUrlRaw}/`;
 
-  // 1) Install the OpenClaw plugin from registry (npx downloads to a temp cache; OpenClaw needs it installed).
+  // 1) Install the OpenClaw plugin (npx downloads to a temp cache; OpenClaw needs it installed).
   run("openclaw", [
     "plugins",
     "install",
     "openclaw-alicloud-workbench",
-    `--registry=${registry}`,
   ]);
 
   // 2) Configure the channel.
